@@ -116,4 +116,4 @@ npm test
 - **Сообщения об ошибках в UI:** по коду ответа (400, 401, 403, 404, 409) показываются понятные пользователю тексты; при наличии серверного `message` он используется.
 - **Структура проекта:** описание слоёв (routes, services, middleware, utils, db) — `docs/ARCHITECTURE.md`.
 - **Скрипт race_test.sh:** параметры `--url`, `--request-id`, `--token`, `--concurrent N`; вывод статистики 200/409.
-- **Деплой:** VPS с Docker; Heroku (вариант B: одно приложение — фронт отдаётся бэкендом, деплой из корня: `git push heroku main`); чек-лист — `docs/DEPLOYMENT.md`.
+- **Деплой:** VPS с Docker; Heroku — пошагово в **`docs/HEROKU.md`** (вариант B: одно приложение, деплой из корня); обзор — `docs/DEPLOYMENT.md`.
