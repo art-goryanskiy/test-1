@@ -1,0 +1,13 @@
+{
+  "name": "repair-service",
+  "private": true,
+  "description": "Заявки в ремонтную службу — один деплой (backend + frontend)",
+  "engines": {
+    "node": "20.x"
+  },
+  "scripts": {
+    "heroku-postbuild": "cd backend && npm ci && cd .. && cd frontend && npm ci && npm run build && mkdir -p ../backend/public && cp -r dist/* ../backend/public/",
+    "start": "cd backend && node src/index.js",
+    "build:frontend": "cd frontend && npm run build && mkdir -p ../backend/public && cp -r dist/* ../backend/public/"
+  }
+}
