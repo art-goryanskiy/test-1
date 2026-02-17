@@ -2,9 +2,7 @@
 
 Веб-приложение для приёма и обработки заявок: две роли (диспетчер, мастер), CRUD заявок, защита от гонок при «взятии в работу».
 
-## Как запустить проект
-
-### Через Docker
+## Как запустить проект (локально, Docker)
 
 ```bash
 cp .env.example .env
@@ -22,25 +20,7 @@ docker compose up --build
 docker compose exec backend node src/db/seed.js
 ```
 
-### Вручную (без Docker)
-
-1. Установите PostgreSQL, создайте БД и пользователя (или используйте строку из `.env.example`).
-2. Backend:
-   ```bash
-   cd backend
-   cp ../.env.example ../.env
-   npm install
-   node src/db/migrate.js
-   node src/db/seed.js
-   npm run dev
-   ```
-3. Frontend (в другом терминале):
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
-4. Откройте http://localhost:5173.
+Откройте в браузере http://localhost:5173.
 
 ## Тестовые пользователи и роли
 
@@ -116,4 +96,3 @@ npm test
 - **Сообщения об ошибках в UI:** по коду ответа (400, 401, 403, 404, 409) показываются понятные пользователю тексты; при наличии серверного `message` он используется.
 - **Структура проекта:** описание слоёв (routes, services, middleware, utils, db) — `docs/ARCHITECTURE.md`.
 - **Скрипт race_test.sh:** параметры `--url`, `--request-id`, `--token`, `--concurrent N`; вывод статистики 200/409.
-- **Деплой:** VPS с Docker; Heroku — пошагово в **`docs/HEROKU.md`** (вариант B: одно приложение, деплой из корня); обзор — `docs/DEPLOYMENT.md`.
